@@ -52,11 +52,14 @@ function LoginPage() {
   const [loading, setLoading] = useState(false);
   const [info, setInfo] = useState<VersionInfo | null>(null);
   const [heroImage, setHeroImage] = useState<string | null>(null);
+  const [heroAusschnitt, setHeroAusschnitt] = useState({ x: 50, y: 50, ganz: false });
   useEffect(() => {
     getLoginBilder()
       .then((list) => {
         if (!list.length) return setHeroImage(getRandomHero()!);
-        const u = list[Math.floor(Math.random() * list.length)]!;
+        const b = list[Math.floor(Math.random() * list.length)]!;
+        const u = b.url;
+        setHeroAusschnitt({ x: b.x, y: b.y, ganz: b.ganz });
         setHeroImage(u.startsWith("http") ? u : (import.meta.env.VITE_SUPABASE_URL as string).replace(/\/$/, "") + u);
       })
       .catch(() => setHeroImage(getRandomHero()!));
@@ -137,7 +140,8 @@ function LoginPage() {
               alt=""
               fetchPriority="high"
               decoding="async"
-              className="absolute inset-0 h-full w-full object-cover"
+              className={`absolute inset-0 h-full w-full ${heroAusschnitt.ganz ? "object-contain" : "object-cover"}`}
+              style={{ objectPosition: `${heroAusschnitt.x}% ${heroAusschnitt.y}%` }}
             />
           )}
           <div className="absolute inset-x-4 bottom-4 hidden max-w-md rounded-2xl border border-border/60 bg-background/85 p-6 backdrop-blur-md lg:block xl:inset-x-6 xl:bottom-6">
