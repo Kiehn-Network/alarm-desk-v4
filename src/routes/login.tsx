@@ -127,36 +127,25 @@ function LoginPage() {
     "group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
 
   return (
-    <div className="flex min-h-screen w-full flex-col bg-background text-foreground antialiased lg:flex-row">
-      {/* Bild */}
-      <div className="relative h-44 shrink-0 overflow-hidden bg-muted sm:h-56 lg:h-auto lg:min-h-screen lg:w-[56%]">
-        {heroImage && (
-          <img
-            src={heroImage}
-            alt=""
-            fetchPriority="high"
-            decoding="async"
-            className="absolute inset-0 h-full w-full object-cover"
-          />
-        )}
-        <div className="absolute inset-0 bg-linear-to-t from-scrim/85 via-scrim/20 to-scrim/40" />
-
-        <div className="relative z-10 flex h-full flex-col justify-between p-6 lg:p-12">
-          <div className="flex items-center gap-3">
-            <div className="grid size-10 place-items-center rounded-xl bg-on-image">
-              <img src={logo} alt="" className="size-6 object-contain" />
-            </div>
-            <div className="text-on-image">
-              <div className="text-lg font-bold leading-none tracking-tight">AlarmDesk</div>
-              <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-on-image/75">Einsatzverwaltung</div>
-            </div>
-          </div>
-
-          <div className="hidden max-w-lg text-on-image lg:block">
-            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight xl:text-5xl">
-              Schnell. Übersichtlich.<br />Im Einsatz bereit.
+    <div className="flex min-h-screen w-full flex-col bg-linear-to-br from-primary/10 via-background to-background text-foreground antialiased lg:flex-row">
+      {/* Bild: hell, als abgerundete Fläche mit Rand */}
+      <div className="shrink-0 p-3 pb-0 lg:w-[54%] lg:p-5 lg:pr-0">
+        <div className="relative h-44 overflow-hidden rounded-3xl bg-muted shadow-[var(--shadow-card)] sm:h-56 lg:h-full lg:min-h-[calc(100vh-2.5rem)]">
+          {heroImage && (
+            <img
+              src={heroImage}
+              alt=""
+              fetchPriority="high"
+              decoding="async"
+              className="absolute inset-0 h-full w-full object-cover"
+            />
+          )}
+          <div className="absolute inset-x-4 bottom-4 hidden max-w-md rounded-2xl border border-border/60 bg-background/85 p-6 backdrop-blur-md lg:block xl:inset-x-6 xl:bottom-6">
+            <h1 className="text-2xl font-bold leading-tight tracking-tight xl:text-3xl">
+              Schnell. Übersichtlich.<br />
+              <span className="text-primary">Im Einsatz bereit.</span>
             </h1>
-            <p className="mt-4 text-base text-on-image/80">
+            <p className="mt-2 text-sm text-muted-foreground">
               Einsätze, Fahrer, Schlüssel und Notdienste an einem zentralen Ort.
             </p>
           </div>
@@ -164,12 +153,22 @@ function LoginPage() {
       </div>
 
       {/* Anmeldung */}
-      <div className="flex flex-1 flex-col px-6 py-8 lg:px-16 lg:py-10">
-        <div className="flex justify-end">
+      <div className="flex flex-1 flex-col px-5 py-6 lg:px-12 lg:py-8">
+        <div className="flex items-center justify-between gap-3">
+          <div className="flex min-w-0 items-center gap-3">
+            <div className="grid size-10 shrink-0 place-items-center rounded-xl border border-border bg-card shadow-[var(--shadow-card)]">
+              <img src={logo} alt="" className="size-6 object-contain" />
+            </div>
+            <div className="min-w-0">
+              <div className="text-lg font-bold leading-none tracking-tight">AlarmDesk</div>
+              <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-muted-foreground">Einsatzverwaltung</div>
+            </div>
+          </div>
           <StatusBadge status={dbStatus} />
         </div>
 
-        <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-10">
+        <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-8">
+          <div className="rounded-3xl border border-border/70 bg-card p-7 shadow-[var(--shadow-card)] sm:p-9">
           <h2 className="text-3xl font-bold tracking-tight">
             {mode === "login" ? "Anmelden" : resetSent ? "E-Mail versendet" : "Passwort vergessen"}
           </h2>
@@ -289,6 +288,7 @@ function LoginPage() {
           <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
             Zugänge werden ausschließlich durch den zuständigen Administrator verwaltet.
           </p>
+          </div>
         </div>
 
         <div className="flex justify-center lg:justify-end">

@@ -25,8 +25,6 @@
   --color-accent-foreground: var(--accent-foreground);
   --color-destructive: var(--destructive);
   --color-destructive-foreground: var(--destructive-foreground);
-  --color-scrim: var(--scrim);
-  --color-on-image: var(--on-image);
   --color-success: var(--success);
   --color-success-foreground: var(--success-foreground);
   --color-warning: var(--warning);
@@ -45,9 +43,6 @@
 
 /* ===== Base radius shared across themes ===== */
 :root {
-  /* Text und Abdunklung über Fotos (Anmeldeseite) */
-  --scrim: oklch(0.16 0.03 255);
-  --on-image: oklch(0.99 0 0);
   --radius: 0.75rem;
   font-size: 16px;
 }
