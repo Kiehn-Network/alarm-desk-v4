@@ -4,7 +4,7 @@ import { supabase } from "@/integrations/supabase/client";
 import { toast } from "sonner";
 import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger, DialogDescription } from "@/components/ui/dialog";
 import logo from "@/assets/alarmdesk-logo.png";
-import { Mail, Lock, ArrowRight, ArrowLeft, CheckCircle2 } from "lucide-react";
+import { Mail, Lock, ArrowRight, ArrowLeft, CheckCircle2, CalendarDays } from "lucide-react";
 import hero1 from "@/assets/login-hero-1.jpg";
 import hero2 from "@/assets/login-hero-2.jpg";
 import hero3 from "@/assets/login-hero-3.jpg";
@@ -169,6 +169,7 @@ function LoginPage() {
 
         <div className="mx-auto flex w-full max-w-[440px] flex-1 flex-col justify-center py-8">
           <div className="rounded-3xl border border-border/70 bg-card p-7 shadow-[var(--shadow-card)] sm:p-9">
+          <GeraeteUhr />
           <h2 className="text-3xl font-bold tracking-tight">
             {mode === "login" ? "Anmelden" : resetSent ? "E-Mail versendet" : "Passwort vergessen"}
           </h2>
@@ -295,6 +296,32 @@ function LoginPage() {
           <VersionBadge info={info} />
         </div>
       </div>
+    </div>
+  );
+}
+
+/** Datum und Uhrzeit des Geräts; erst im Browser gesetzt, damit Server- und Browser-Ansicht übereinstimmen. */
+function GeraeteUhr() {
+  const [jetzt, setJetzt] = useState<Date | null>(null);
+  useEffect(() => {
+    setJetzt(new Date());
+    const id = setInterval(() => setJetzt(new Date()), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return (
+    <div
+      data-testid="geraete-uhr"
+      className="mb-6 flex min-h-12 items-center justify-between gap-3 rounded-2xl border border-border/70 bg-muted/40 px-4 py-2.5"
+    >
+      <div className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
+        <CalendarDays className="size-4 shrink-0" />
+        <span className="truncate">
+          {jetzt ? jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : ""}
+        </span>
+      </div>
+      <time className="shrink-0 text-lg font-bold tabular-nums tracking-tight text-foreground">
+        {jetzt ? jetzt.toLocaleTimeString("de-DE", { hour: "2-digit", minute: "2-digit", second: "2-digit" }) : ""}
+      </time>
     </div>
   );
 }
