@@ -315,8 +315,11 @@ function GeraeteUhr() {
     >
       <div className="flex min-w-0 items-center gap-2 text-sm text-muted-foreground">
         <CalendarDays className="size-4 shrink-0" />
-        <span className="truncate">
+        <span className="hidden truncate sm:inline">
           {jetzt ? jetzt.toLocaleDateString("de-DE", { weekday: "long", day: "numeric", month: "long", year: "numeric" }) : ""}
+        </span>
+        <span className="truncate sm:hidden">
+          {jetzt ? jetzt.toLocaleDateString("de-DE", { weekday: "short", day: "numeric", month: "short", year: "numeric" }) : ""}
         </span>
       </div>
       <time className="shrink-0 text-lg font-bold tabular-nums tracking-tight text-foreground">
