@@ -130,7 +130,7 @@ function LoginPage() {
     <div className="flex min-h-screen w-full flex-col bg-linear-to-br from-primary/10 via-background to-background text-foreground antialiased lg:flex-row">
       {/* Bild: hell, als abgerundete Fläche mit Rand */}
       <div className="shrink-0 p-3 pb-0 lg:w-[54%] lg:p-5 lg:pr-0">
-        <div className="relative h-44 overflow-hidden rounded-3xl bg-muted shadow-[var(--shadow-card)] sm:h-56 lg:h-full lg:min-h-[calc(100vh-2.5rem)]">
+        <div className="relative h-44 overflow-hidden rounded-3xl bg-muted shadow-[var(--shadow-card)] sm:h-56 lg:sticky lg:top-5 lg:h-[calc(100dvh-2.5rem)]">
           {heroImage && (
             <img
               src={heroImage}
