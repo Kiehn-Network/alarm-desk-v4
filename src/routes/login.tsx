@@ -146,7 +146,7 @@ function LoginPage() {
               <span className="text-primary">Im Einsatz bereit.</span>
             </h1>
             <p className="mt-2 text-sm text-muted-foreground">
-              Einsätze, Fahrer, Schlüssel und Notdienste an einem zentralen Ort.
+              {"\n"}
             </p>
           </div>
         </div>
