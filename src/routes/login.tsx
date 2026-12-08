@@ -54,7 +54,11 @@ function LoginPage() {
   const [heroImage, setHeroImage] = useState<string | null>(null);
   useEffect(() => {
     getLoginBilder()
-      .then((list) => setHeroImage(list.length ? list[Math.floor(Math.random() * list.length)]! : getRandomHero()!))
+      .then((list) => {
+        if (!list.length) return setHeroImage(getRandomHero()!);
+        const u = list[Math.floor(Math.random() * list.length)]!;
+        setHeroImage(u.startsWith("http") ? u : (import.meta.env.VITE_SUPABASE_URL as string).replace(/\/$/, "") + u);
+      })
       .catch(() => setHeroImage(getRandomHero()!));
   }, []);
   const [mode, setMode] = useState<"login" | "forgot">("login");
