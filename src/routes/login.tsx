@@ -120,86 +120,76 @@ function LoginPage() {
     }
   };
 
-  return (
-    <div className="min-h-screen w-full flex bg-background text-foreground antialiased">
-      {/* Left: Visual + Brand */}
-      <div className="hidden lg:flex lg:w-1/2 relative overflow-hidden">
-        {heroImage && <img
-          src={heroImage}
-          alt="AlarmDesk Leitstelle"
-          className="absolute inset-0 w-full h-full object-cover opacity-40"
-        />}
-        <div className="absolute inset-0 bg-gradient-to-tr from-background via-background/60 to-transparent" />
-        <div className="absolute inset-0 opacity-40" style={{
-          backgroundImage: "radial-gradient(circle at 20% 20%, oklch(0.68 0.17 255 / 30%) 0, transparent 50%), radial-gradient(circle at 80% 80%, oklch(0.78 0.13 235 / 25%) 0, transparent 50%)",
-        }} />
+  const feld =
+    "h-12 w-full rounded-lg border border-border bg-background pl-11 pr-4 text-sm text-foreground placeholder:text-muted-foreground/60 transition-colors focus:border-primary focus:outline-hidden focus:ring-3 focus:ring-primary/15";
+  const label = "block text-sm font-medium text-foreground";
+  const knopf =
+    "group flex h-12 w-full items-center justify-center gap-2 rounded-lg bg-primary text-sm font-semibold text-primary-foreground transition-opacity hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-60";
 
-        <div className="relative z-10 p-16 flex flex-col justify-between w-full">
+  return (
+    <div className="flex min-h-screen w-full flex-col bg-background text-foreground antialiased lg:flex-row">
+      {/* Bild */}
+      <div className="relative h-44 shrink-0 overflow-hidden bg-muted sm:h-56 lg:h-auto lg:min-h-screen lg:w-[56%]">
+        {heroImage && (
+          <img
+            src={heroImage}
+            alt=""
+            fetchPriority="high"
+            decoding="async"
+            className="absolute inset-0 h-full w-full object-cover"
+          />
+        )}
+        <div className="absolute inset-0 bg-linear-to-t from-scrim/85 via-scrim/20 to-scrim/40" />
+
+        <div className="relative z-10 flex h-full flex-col justify-between p-6 lg:p-12">
           <div className="flex items-center gap-3">
-            <div className="p-2.5 rounded-xl bg-primary/15 border border-primary/30 grid place-items-center" style={{ boxShadow: "var(--shadow-glow)" }}>
-              <img src={logo} alt="AlarmDesk" className="size-6 object-contain" />
+            <div className="grid size-10 place-items-center rounded-xl bg-on-image">
+              <img src={logo} alt="" className="size-6 object-contain" />
             </div>
-            <div>
-              <h1 className="text-2xl font-bold tracking-tight">AlarmDesk</h1>
-              <p className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.2em] leading-none mt-1">Einsatzverwaltung</p>
+            <div className="text-on-image">
+              <div className="text-lg font-bold leading-none tracking-tight">AlarmDesk</div>
+              <div className="mt-1 text-[10px] font-semibold uppercase tracking-[0.2em] text-on-image/75">Einsatzverwaltung</div>
             </div>
           </div>
 
-          <div className="max-w-md">
-            <div className="flex gap-2 mb-8">
-              <StatusBadge status={dbStatus} />
-              <span className="px-3 py-1 rounded-full text-[11px] font-semibold bg-primary/15 text-primary border border-primary/20 uppercase tracking-wider">
-                v{info?.current_version ?? "…"}
-              </span>
-            </div>
-            <h2 className="text-5xl font-bold mb-6 leading-[1.15]">
-              Schnell.<br/>Übersichtlich.<br/>
-              <span className="bg-clip-text text-transparent" style={{ backgroundImage: "var(--gradient-primary)" }}>Im Einsatz bereit.</span>
-            </h2>
-            <p className="text-lg text-muted-foreground font-medium">
-              Verwalte Einsätze, Fahrer, Schlüssel und Notdienste an einem zentralen Ort.
+          <div className="hidden max-w-lg text-on-image lg:block">
+            <h1 className="text-4xl font-bold leading-[1.1] tracking-tight xl:text-5xl">
+              Schnell. Übersichtlich.<br />Im Einsatz bereit.
+            </h1>
+            <p className="mt-4 text-base text-on-image/80">
+              Einsätze, Fahrer, Schlüssel und Notdienste an einem zentralen Ort.
             </p>
           </div>
-
-          <VersionBadge info={info} />
         </div>
       </div>
 
-      {/* Right: Login Card */}
-      <div className="w-full lg:w-1/2 flex items-center justify-center p-6 bg-background">
-        <div className="w-full max-w-[440px]">
-          <div className="lg:hidden mb-8 flex items-center gap-3">
-            <div className="p-2 rounded-xl bg-primary/15 border border-primary/30 grid place-items-center">
-              <img src={logo} alt="AlarmDesk" className="size-6 object-contain" />
-            </div>
-            <div>
-              <div className="font-bold">AlarmDesk</div>
-              <div className="text-[10px] text-muted-foreground font-bold uppercase tracking-[0.2em]">Einsatzverwaltung</div>
-            </div>
-          </div>
+      {/* Anmeldung */}
+      <div className="flex flex-1 flex-col px-6 py-8 lg:px-16 lg:py-10">
+        <div className="flex justify-end">
+          <StatusBadge status={dbStatus} />
+        </div>
 
-          <div className="bg-card border border-border rounded-2xl p-8 md:p-10 relative" style={{ boxShadow: "var(--shadow-card)" }}>
-            <div className="mb-10">
-              <h2 className="text-3xl font-bold tracking-tight">
-                {mode === "login" ? "Anmelden" : resetSent ? "E-Mail versendet" : "Passwort vergessen"}
-              </h2>
-              <p className="text-muted-foreground mt-2">
-                {mode === "login"
-                  ? "Willkommen zurück im Dashboard"
-                  : resetSent
-                    ? "Prüfe dein Postfach für den Reset-Link."
-                    : "Wir senden dir einen Link zum Zurücksetzen."}
-              </p>
-            </div>
+        <div className="mx-auto flex w-full max-w-[380px] flex-1 flex-col justify-center py-10">
+          <h2 className="text-3xl font-bold tracking-tight">
+            {mode === "login" ? "Anmelden" : resetSent ? "E-Mail versendet" : "Passwort vergessen"}
+          </h2>
+          <p className="mt-2 text-muted-foreground">
+            {mode === "login"
+              ? "Willkommen zurück bei AlarmDesk."
+              : resetSent
+                ? "Prüfe dein Postfach für den Reset-Link."
+                : "Wir senden dir einen Link zum Zurücksetzen."}
+          </p>
 
+          <div className="mt-8">
             {mode === "forgot" && resetSent ? (
-              <div className="space-y-6">
-                <div className="flex items-start gap-3 p-4 rounded-xl bg-success/10 border border-success/20">
-                  <CheckCircle2 className="size-5 text-success shrink-0 mt-0.5" />
-                  <div className="text-sm">
+              <div className="space-y-5">
+                <div className="flex items-start gap-3 rounded-lg border border-success/20 bg-success/10 p-4">
+                  <CheckCircle2 className="mt-0.5 size-5 shrink-0 text-success" />
+                  <div className="min-w-0 text-sm">
                     <p className="font-semibold text-foreground">Link gesendet an</p>
-                    <p className="text-muted-foreground break-all">{email}</p>
-                    <p className="text-muted-foreground mt-2 text-xs">
+                    <p className="break-all text-muted-foreground">{email}</p>
+                    <p className="mt-2 text-xs text-muted-foreground">
                       Der Link ist 60 Minuten gültig. Schaue auch im Spam-Ordner nach.
                     </p>
                   </div>
@@ -207,116 +197,102 @@ function LoginPage() {
                 <button
                   type="button"
                   onClick={() => { setMode("login"); setResetSent(false); }}
-                  className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl border border-border text-sm font-semibold text-foreground hover:bg-muted/50 transition-colors"
+                  className="flex h-12 w-full items-center justify-center gap-2 rounded-lg border border-border text-sm font-semibold text-foreground transition-colors hover:bg-muted/50"
                 >
                   <ArrowLeft className="size-4" /> Zurück zur Anmeldung
                 </button>
               </div>
             ) : mode === "forgot" ? (
-              <form onSubmit={submitForgot} className="space-y-6">
-                <div className="space-y-2.5">
-                  <label className="block text-[13px] font-semibold text-muted-foreground uppercase tracking-wider ml-1">E-Mail</label>
+              <form onSubmit={submitForgot} className="space-y-5">
+                <div className="space-y-2">
+                  <label htmlFor="reset-email" className={label}>E-Mail</label>
                   <div className="relative">
-                    <Mail className="absolute inset-y-0 left-4 my-auto size-[18px] text-muted-foreground pointer-events-none" />
+                    <Mail className="pointer-events-none absolute inset-y-0 left-3.5 my-auto size-[18px] text-muted-foreground" />
                     <input
+                      id="reset-email"
                       type="email"
                       required
+                      autoComplete="email"
                       value={email}
                       onChange={(e) => setEmail(e.target.value)}
                       placeholder="nutzer@organisation.de"
-                      className="w-full bg-input border border-border rounded-xl py-4 pl-12 pr-4 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
+                      className={feld}
                     />
                   </div>
                 </div>
-
-                <button
-                  type="submit"
-                  disabled={loading}
-                  className="w-full group relative flex items-center justify-center py-4 px-6 rounded-xl text-primary-foreground font-bold transition-all overflow-hidden disabled:opacity-60 disabled:cursor-not-allowed"
-                  style={{ boxShadow: "var(--shadow-glow)" }}
-                >
-                  <div className="absolute inset-0 transition-transform group-hover:scale-105" style={{ background: "var(--gradient-primary)" }} />
-                  <span className="relative flex items-center gap-2">
-                    {loading ? "Wird gesendet…" : "Reset-Link senden"}
-                    {!loading && <ArrowRight className="size-[18px] group-hover:translate-x-0.5 transition-transform" />}
-                  </span>
+                <button type="submit" disabled={loading} className={knopf}>
+                  {loading ? "Wird gesendet…" : "Reset-Link senden"}
+                  {!loading && <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" />}
                 </button>
-
                 <button
                   type="button"
                   onClick={() => setMode("login")}
-                  className="w-full flex items-center justify-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
+                  className="flex w-full items-center justify-center gap-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
                 >
                   <ArrowLeft className="size-4" /> Zurück zur Anmeldung
                 </button>
               </form>
             ) : (
-            <form onSubmit={submit} className="space-y-6">
-              <div className="space-y-2.5">
-                <label className="block text-[13px] font-semibold text-muted-foreground uppercase tracking-wider ml-1">E-Mail</label>
-                <div className="relative">
-                  <Mail className="absolute inset-y-0 left-4 my-auto size-[18px] text-muted-foreground pointer-events-none" />
-                  <input
-                    type="email"
-                    required
-                    value={email}
-                    onChange={(e) => setEmail(e.target.value)}
-                    placeholder="nutzer@organisation.de"
-                    className="w-full bg-input border border-border rounded-xl py-4 pl-12 pr-4 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
-                  />
+              <form onSubmit={submit} className="space-y-5">
+                <div className="space-y-2">
+                  <label htmlFor="login-email" className={label}>E-Mail</label>
+                  <div className="relative">
+                    <Mail className="pointer-events-none absolute inset-y-0 left-3.5 my-auto size-[18px] text-muted-foreground" />
+                    <input
+                      id="login-email"
+                      type="email"
+                      required
+                      autoComplete="email"
+                      value={email}
+                      onChange={(e) => setEmail(e.target.value)}
+                      placeholder="nutzer@organisation.de"
+                      className={feld}
+                    />
+                  </div>
                 </div>
-              </div>
 
-              <div className="space-y-2.5">
-                <div className="flex items-center justify-between ml-1">
-                  <label className="block text-[13px] font-semibold text-muted-foreground uppercase tracking-wider">Passwort</label>
-                  <button
-                    type="button"
-                    onClick={() => { setMode("forgot"); setResetSent(false); }}
-                    className="text-[12px] font-semibold text-primary hover:underline"
-                  >
-                    Vergessen?
-                  </button>
+                <div className="space-y-2">
+                  <div className="flex items-center justify-between">
+                    <label htmlFor="login-passwort" className={label}>Passwort</label>
+                    <button
+                      type="button"
+                      onClick={() => { setMode("forgot"); setResetSent(false); }}
+                      className="text-sm font-medium text-primary hover:underline"
+                    >
+                      Vergessen?
+                    </button>
+                  </div>
+                  <div className="relative">
+                    <Lock className="pointer-events-none absolute inset-y-0 left-3.5 my-auto size-[18px] text-muted-foreground" />
+                    <input
+                      id="login-passwort"
+                      type="password"
+                      required
+                      minLength={4}
+                      autoComplete="current-password"
+                      value={password}
+                      onChange={(e) => setPassword(e.target.value)}
+                      placeholder="••••••••"
+                      className={feld}
+                    />
+                  </div>
                 </div>
-                <div className="relative">
-                  <Lock className="absolute inset-y-0 left-4 my-auto size-[18px] text-muted-foreground pointer-events-none" />
-                  <input
-                    type="password"
-                    required
-                    minLength={4}
-                    value={password}
-                    onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••"
-                    className="w-full bg-input border border-border rounded-xl py-4 pl-12 pr-4 text-sm text-foreground placeholder:text-muted-foreground/50 focus:outline-none focus:ring-2 focus:ring-primary/20 focus:border-primary/40 transition-all"
-                  />
-                </div>
-              </div>
 
-              <button
-                type="submit"
-                disabled={loading}
-                className="w-full group relative flex items-center justify-center py-4 px-6 rounded-xl text-primary-foreground font-bold transition-all overflow-hidden disabled:opacity-60 disabled:cursor-not-allowed"
-                style={{ boxShadow: "var(--shadow-glow)" }}
-              >
-                <div className="absolute inset-0 transition-transform group-hover:scale-105" style={{ background: "var(--gradient-primary)" }} />
-                <span className="relative flex items-center gap-2">
+                <button type="submit" disabled={loading} className={knopf}>
                   {loading ? "Bitte warten…" : "Anmelden"}
-                  {!loading && <ArrowRight className="size-[18px] group-hover:translate-x-0.5 transition-transform" />}
-                </span>
-              </button>
-            </form>
+                  {!loading && <ArrowRight className="size-[18px] transition-transform group-hover:translate-x-0.5" />}
+                </button>
+              </form>
             )}
-
-            <div className="mt-10 pt-8 border-t border-border">
-              <p className="text-center text-xs text-muted-foreground leading-relaxed max-w-[280px] mx-auto">
-                Zugänge werden ausschließlich durch den zuständigen Administrator verwaltet.
-              </p>
-            </div>
           </div>
 
-          <div className="mt-8 text-center lg:hidden">
-            <VersionBadge info={info} />
-          </div>
+          <p className="mt-8 text-xs leading-relaxed text-muted-foreground">
+            Zugänge werden ausschließlich durch den zuständigen Administrator verwaltet.
+          </p>
+        </div>
+
+        <div className="flex justify-center lg:justify-end">
+          <VersionBadge info={info} />
         </div>
       </div>
     </div>
@@ -326,7 +302,7 @@ function LoginPage() {
 function VersionBadge({ info }: { info: VersionInfo | null }) {
   const version = info?.current_version ?? "…";
   return (
-    <div className="inline-flex flex-col lg:flex-row items-center gap-0.5 lg:gap-2 px-3 py-1.5 rounded-lg bg-card/60 border border-border/50 backdrop-blur-sm">
+    <div className="inline-flex flex-col lg:flex-row items-center gap-0.5 lg:gap-2 px-3 py-1.5 rounded-lg border border-border/60">
       <div className="flex items-center gap-1.5 text-[11px] font-semibold text-foreground tracking-tight">
         <span>© 2026 AlarmDesk</span>
         <span className="text-border">·</span>
